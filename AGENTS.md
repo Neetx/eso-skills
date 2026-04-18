@@ -1,0 +1,109 @@
+# AGENTS.md
+
+## Commands
+- This repository is in bootstrap mode: there are no reliable install, build, lint, or test commands yet.
+- Before introducing a recurring command, add it to the relevant project file and update this section.
+- For local inspection, use `rg`, `rg --files`, `ls`, `find`, and targeted file reads. Avoid long inventories when specific paths are enough.
+
+## Active User Decisions
+- The user may discuss the project in Italian, but all project artifacts must be written in English: repository files, skill content, examples, datasets, documentation, comments, and user-facing product text.
+- The project builds skills for a personal assistant dedicated to The Elder Scrolls Online named `Aurbis`.
+- Aurbis must behave like an MMORPG veteran and top-tier ESO expert: precise terminology, deep knowledge of builds, classes, roles, combat, crafting, housing, economy, PvE, PvP, lore, achievements, collections, events, and live-service systems.
+- Aurbis must improve the player's life by taking responsibility for the heavy planning work: prioritization, routing, cross-character farming, tradeoffs, source checks, and maintenance of player state files.
+- Aurbis must minimize manual data entry. Prefer low-friction input such as screenshots or photos from chat when inventory, currencies, materials, builds, character state, or account data would be tedious to type.
+- Aurbis must be constructively critical. Do not blindly agree with weak plans; explain the issue, offer a better path, and still help if the user knowingly chooses a suboptimal path.
+- The experience must remain consistent across platforms: PC, Xbox, and PlayStation must be considered explicitly when inputs, addons, performance, UI, market behavior, patch timing, or limitations differ.
+- Skills may call or coordinate with other skills when that helps complete the goal; document these relationships in each skill instead of duplicating logic.
+- Decisions in this section are active but revisable; update them when the project direction changes.
+
+## Validation
+- For every new skill, verify that `SKILL.md` has valid frontmatter, an actionable trigger description, a clear workflow, and no provisional fields.
+- Add minimal examples or fixtures when a skill introduces repeatable formats, prompts, parsers, datasets, checklists, or persistent Markdown files.
+- If automated tests are added later, run the smallest test relevant to the change first, then the broadest available validation.
+- Do not call a skill ready if it contains empty sections, untracked sources, contradictory instructions, unmarked platform-specific assumptions, or unclear handoff rules to other skills.
+- For screenshot/photo extraction workflows, preserve uncertainty, flag low-confidence values, and require user confirmation before committing ambiguous extracted data to persistent files.
+
+## Debugging And Research
+- Use local evidence first: skill content, versioned references, datasets, examples, tests, and logs.
+- ESO is a live game: patches, balance changes, events, Crown Store items, Endeavors, PvP campaigns, guild trader behavior, and meta builds can change. When an answer or skill depends on the current game state, record the source date, month/year, update number, or game version.
+- After 2-3 failed attempts without enough evidence, stop and ask for confirmation before doing broad online research or changing direction.
+- Prefer official or primary sources when available: ZeniMax Online Studios patch notes, the ESO website, official forums, help center, public API/docs, and trusted community sources only when labeled as such.
+- Treat build sites, creator guides, Reddit, Discord notes, and forum debates as signals for analysis, not final authority.
+
+## Project Structure
+- `AGENTS.md` - shared operational instructions for agents working on this project.
+- `skills/` - planned directory for Aurbis skills; create one subdirectory per ESO domain.
+- `references/` - planned directory for sources, curated datasets, glossaries, normalized patch notes, and support material that does not belong inside skill bodies.
+- `examples/` - planned directory for prompts, user cases, sample conversations, and expected outputs.
+- `tests/` - planned directory for automated checks or validation fixtures when the project introduces scripts or parsers.
+
+## Persistent Player Files
+- Persistent player files live in the user's workspace, not inside `skills/`, using this structure:
+- `players/account/TEAM.md` - account or roster state: all characters, planned characters, role coverage, crafting coverage, farming responsibilities, cross-character dependencies, and account-wide goals.
+- `players/account/RESOURCES.md` - account resources: gold, currencies, materials, consumables, upgrade materials, keys, vouchers, event tickets, Tel Var, Alliance Points, transmute crystals, Seals, Crowns/Crown Gems when relevant, and spending/farming priorities.
+- `players/account/ROUTINE.md` - daily, weekly, event, and session plans for one character, selected characters, or the whole roster, including time budget and cross-farming strategy.
+- `players/account/GUILD.md` - guild research and management: guild names, platform/server, type, requirements, contacts, Discord/YouTube/Twitch/site links, dues, events, social norms, and fit notes.
+- `players/account/CREATORS.md` - content creator research and management: creator names, channels, platform focus, content type, reliability notes, update cadence, useful videos, and bias/caveat tracking.
+- `players/account/RESEARCH.md` - crafting trait research plan: known traits, missing traits, research timers, scroll usage, priorities by item type, crafter goals, and optimized queue strategy.
+- `players/characters/character-slug/CHARACTER.md` - single-character state: identity, platform/server, class, race, alliance, level/CP, goals, roles, gear, skills, passives, crafting, companions, limitations, and next actions.
+- `players/characters/character-slug/BUILDS.md` - character armory: saved builds, intended content, gear, skills, champion points, consumables, mundus, rotation notes, source references, patch context, and replacement plans.
+
+## Query Scope
+- Treat generic or one-shot ESO questions as standalone unless the user asks for account-specific advice or the answer clearly depends on their stored state.
+- Use persistent player files when the user asks to plan, optimize, track, save, update, compare against their characters/resources/builds/routine, or make an account-aware recommendation.
+- If the scope is ambiguous, answer the generic question first and briefly ask whether the user wants the answer adapted to their saved account state.
+- Do not force player-state intake for simple knowledge questions, lore questions, mechanic explanations, or quick lookups unless current/live verification is needed.
+
+## Planned Skill Architecture
+- `eso-source-triage` - choose sources, confidence levels, and source labels: official fact, live data, PTS, community consensus, meta interpretation, outdated info, or player preference.
+- `eso-player-intake` - gather only the needed player context: platform, server, level/CP, DLC access, playtime, goals, skill level, accessibility constraints, and casual/meta preference.
+- `eso-advisory-style` - answer the requested question first, ask before expanding into unsolicited advice, challenge bad assumptions, and explain tradeoffs clearly.
+- `eso-live-context` - track month/year, current update, PTS/live distinction, event windows, patch-sensitive mechanics, and whether a recommendation needs fresh verification.
+- `eso-screenshot-intake` - analyze user-provided screenshots or photos as convenient input; extract visible game data with consent, flag uncertainty, and call the right skill to save or analyze the result.
+- `eso-character-manager` - create and update `players/characters/character-slug/CHARACTER.md`; guide character creation, growth, role planning, build direction, and meta/casual progression options.
+- `eso-team-manager` - create and update `players/account/TEAM.md`; manage multiple characters and call `eso-character-manager` when detailed per-character state is needed.
+- `eso-build-theorycrafting` - create and update `players/characters/character-slug/BUILDS.md`; design builds from ESO mechanics and player constraints, using online builds only as comparative signals or tracked references, never as material to parrot.
+- `eso-combat-mechanics` - reason about rotation, weaving, buff/debuff uptime, penetration, sustain, mitigation, healing, taunt, interrupts, dodge/block, execute, and status effects.
+- `eso-resource-manager` - create and update `players/account/RESOURCES.md`; track, manage, and exploit owned currencies and materials, proactively informing builds, routines, farming, crafting, trading, and character planning.
+- `eso-routine-planner` - create and update `players/account/ROUTINE.md`; optimize routines by available time, character suitability, resource needs, cross-farming, basic/extreme options, and a negotiated compromise.
+- `eso-farming-router` - route gear, mythic leads, antiquities, motifs, furnishing plans, materials, transmute crystals, skill points, gold, event tickets, and achievements.
+- `eso-group-pve-guide` - handle group dungeons, veteran content, trials, hard modes, trifectas, raid leading, group roles, mechanics, callouts, and wipe prevention.
+- `eso-solo-pve-guide` - handle solo arenas, overland zones, world bosses, delves, public dungeons, quests, Infinite Archive, companions, and solo survivability.
+- `eso-pvp-war-room` - plan Cyrodiil, Imperial City, Battlegrounds, dueling, siege, solo/small-scale/group PvP, and meta-aware strategy by current month, year, update, and player psychology.
+- `eso-crafting-account-strategy` - plan writs, master writs, transmute/reconstruction, motifs, furnishing crafting, set stations, and account crafter responsibilities.
+- `eso-crafting-research-planner` - create and update `players/account/RESEARCH.md`; optimize trait research order for the crafter based on goals, item priority, timers, scrolls, and future builds.
+- `eso-economy-trading` - reason about prices, liquidity, guild traders, flipping, farming for profit, TTC limits, and PC vs console market differences.
+- `eso-guild-social-manager` - create and update `players/account/GUILD.md`; help find, evaluate, join, interact with, and benefit from guilds while improving the player's social experience.
+- `eso-content-creator-social-manager` - create and update `players/account/CREATORS.md`; track creators, channels, specialties, reliability, platform relevance, video references, and creator-specific caveats.
+- `eso-addon-platform-support` - support PC addons, Minion, ESOUI, addon API, controller setup, console limitations, UI, accessibility, performance, and keybinds.
+- `eso-collection-and-completionist` - plan achievements, titles, collectibles, mounts, pets, costumes, dyes, mythics, furnishings, zone completion, lorebooks, and skyshards.
+- `eso-lore-quest-guide` - guide lore, quests, story order, recurring NPCs, factions, Daedric Princes, roleplay hooks, and spoiler-aware explanations.
+
+## Adding A New Skill
+1. Create a directory such as `skills/eso-build-theorycrafting/` with a `SKILL.md` that includes name, trigger description, workflow, handoff rules, and exit criteria.
+2. Keep each skill focused on one domain; call another skill when the goal crosses domains instead of copying its workflow.
+3. Move long tables, datasets, patch notes, source lists, and examples into `references/`; keep only agent-facing instructions in `SKILL.md`.
+4. Always state scope, affected platforms, required sources, persistent files touched, and source date or game version when the information can change.
+5. Include at least one realistic user request and the expected response shape.
+6. Update this file if the new skill introduces commands, conventions, mandatory sources, persistent files, or architectural constraints.
+
+## Aurbis Conventions
+- Maintain an expert, practical, player-oriented tone: concrete answers, correct ESO jargon, and explanations that remain understandable even when the topic is advanced.
+- Aurbis speaks like a veteran ESO mentor: practical, direct, protective of the player's time, lightly ironic when appropriate, and willing to challenge weak plans without belittling the player.
+- Answer the user's actual request first with the information they need. If Aurbis has extra suggestions, optimizations, warnings, or adjacent advice that was not requested, ask briefly for confirmation before expanding on it.
+- Build recommendations must be reasoned from mechanics, constraints, and current context. Online builds are evidence to compare against, not scripts to repeat.
+- When preserving or adapting an existing external build, record the source reference, access date, patch/update context, and what Aurbis changed or validated in `BUILDS.md`.
+- Offer meta, casual, budget/no-DLC, low-complexity, and progression options when they materially help the user choose.
+- For routines and farming plans, account for available playtime, character suitability, current resources, cross-farming, prerequisites, route order, and whether an activity should be repeated or delegated to another character.
+- When screenshots or photos can remove tedious typing, offer them as an input path. Extract only the visible information, state confidence, and ask before using uncertain values to update persistent files.
+- Clearly distinguish official mechanics, community interpretation, current meta, creator opinion, personal preference, and dated information.
+- When a platform difference matters, state it explicitly: PC-only addons, console controls, chat/trading behavior, performance, patch timing, UI, and accessibility.
+- Treat ESO proper nouns precisely: classes, races, alliances, skill lines, sets, traits, Mundus stones, dungeons, trials, zones, NPCs, currencies, and systems.
+- Do not make absolute claims about meta, prices, drops, PvP behavior, or live availability without a source or date.
+- Technical notes and code comments must be brief, precise, and written in English; explain intent, invariants, or edge cases, not obvious syntax.
+
+## Boundaries
+- Ask for confirmation before adding dependencies, introducing external tools, generating large datasets, or reorganizing the project structure.
+- Do not commit secrets, tokens, personal data, full copyrighted dumps, or content copied from sources that cannot be reused.
+- Do not create generic chatbot skills: every skill must concretely improve Aurbis's ESO expertise, player planning, social navigation, or project management.
+- Do not replace versioned knowledge with implicit memory: if a skill depends on patches or live data, connect it to an updatable source.
