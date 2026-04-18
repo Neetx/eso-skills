@@ -29,7 +29,17 @@ def main() -> None:
         refs_dir = skill_dir / "references"
         ref_files = sorted(refs_dir.glob("*.md")) if refs_dir.exists() else []
         if ref_files:
-            parts.extend(["", "---", "", "# Bundled References", ""])
+            parts.extend([
+                "",
+                "---",
+                "",
+                "# Bundled References",
+                "",
+                "These references are bundled for copy/paste tools that cannot load skill folders.",
+                "Use a bundled reference only when the skill instructions explicitly say to load that reference.",
+                "Do not treat all bundled reference content as always-active context.",
+                "",
+            ])
             for ref in ref_files:
                 rel = ref.relative_to(skill_dir)
                 parts.extend([

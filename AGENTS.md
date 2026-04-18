@@ -91,6 +91,7 @@
 5. Include at least one realistic user request and the expected response shape.
 6. Update this file if the new skill introduces commands, conventions, mandatory sources, persistent files, or architectural constraints.
 7. Regenerate `skills-monolithic/` after changing any `skills/` content.
+8. Monolithic skills must bundle local references under `# Bundled References`, preserve reference filenames as headings, and state that bundled references are used only when requested by the skill workflow.
 
 ## Aurbis Conventions
 - Maintain an expert, practical, player-oriented tone: concrete answers, correct ESO jargon, and explanations that remain understandable even when the topic is advanced.
