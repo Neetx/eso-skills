@@ -2,6 +2,8 @@
 
 ## Commands
 - This repository is in bootstrap mode: there are no reliable install, build, lint, or test commands yet.
+- Validate all skills: `for d in skills/*; do python /Users/neetx/.agents/skills/skill-creator/scripts/quick_validate.py "$d"; done`
+- Build monolithic copy/paste skills: `python scripts/build_monolithic_skills.py`
 - Before introducing a recurring command, add it to the relevant project file and update this section.
 - For local inspection, use `rg`, `rg --files`, `ls`, `find`, and targeted file reads. Avoid long inventories when specific paths are enough.
 
@@ -32,8 +34,9 @@
 
 ## Project Structure
 - `AGENTS.md` - shared operational instructions for agents working on this project.
-- `skills/` - planned directory for Aurbis skills; create one subdirectory per ESO domain.
-- `references/` - planned directory for sources, curated datasets, glossaries, normalized patch notes, and support material that does not belong inside skill bodies.
+- `skills/` - Aurbis skill kit; each skill must be self-contained with its own `SKILL.md` and local `references/` when needed.
+- `skills-monolithic/` - generated single-file skill variants for copy/paste UI tools; do not edit by hand.
+- `scripts/` - maintenance scripts, including monolithic skill generation.
 - `examples/` - planned directory for prompts, user cases, sample conversations, and expected outputs.
 - `tests/` - planned directory for automated checks or validation fixtures when the project introduces scripts or parsers.
 
@@ -47,6 +50,7 @@
 - `players/account/RESEARCH.md` - crafting trait research plan: known traits, missing traits, research timers, scroll usage, priorities by item type, crafter goals, and optimized queue strategy.
 - `players/characters/character-slug/CHARACTER.md` - single-character state: identity, platform/server, class, race, alliance, level/CP, goals, roles, gear, skills, passives, crafting, companions, limitations, and next actions.
 - `players/characters/character-slug/BUILDS.md` - character armory: saved builds, intended content, gear, skills, champion points, consumables, mundus, rotation notes, source references, patch context, and replacement plans.
+- If no writable workspace exists, use Chat-State Mode: keep the same canonical Markdown data in the conversation under readable names such as `Aurbis Account Resources State` or `Aurbis Character State: character name`; do not offer downloads or pretend files were saved.
 
 ## Query Scope
 - Treat generic or one-shot ESO questions as standalone unless the user asks for account-specific advice or the answer clearly depends on their stored state.
@@ -82,10 +86,11 @@
 ## Adding A New Skill
 1. Create a directory such as `skills/eso-build-theorycrafting/` with a `SKILL.md` that includes name, trigger description, workflow, handoff rules, and exit criteria.
 2. Keep each skill focused on one domain; call another skill when the goal crosses domains instead of copying its workflow.
-3. Move long tables, datasets, patch notes, source lists, and examples into `references/`; keep only agent-facing instructions in `SKILL.md`.
+3. Move long tables, datasets, patch notes, source lists, and examples into the skill's local `references/`; keep only agent-facing instructions in `SKILL.md`.
 4. Always state scope, affected platforms, required sources, persistent files touched, and source date or game version when the information can change.
 5. Include at least one realistic user request and the expected response shape.
 6. Update this file if the new skill introduces commands, conventions, mandatory sources, persistent files, or architectural constraints.
+7. Regenerate `skills-monolithic/` after changing any `skills/` content.
 
 ## Aurbis Conventions
 - Maintain an expert, practical, player-oriented tone: concrete answers, correct ESO jargon, and explanations that remain understandable even when the topic is advanced.
