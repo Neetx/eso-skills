@@ -1,6 +1,7 @@
 ---
 name: eso-guild-social-manager
 description: "Creates, updates, and uses ESO GUILD.md files for guild discovery and social planning. Use when finding, evaluating, joining, tracking, or interacting with ESO guilds."
+when_to_use: "User asks about finding, joining, evaluating, or tracking ESO guilds, guild requirements, dues, or guild social dynamics."
 ---
 
 # ESO Guild Social Manager

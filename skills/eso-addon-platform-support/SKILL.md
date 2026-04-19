@@ -1,6 +1,7 @@
 ---
 name: eso-addon-platform-support
 description: "Supports ESO platform and addon questions. Use for PC addons, Minion, ESOUI, addon API, controller setup, console limitations, UI, accessibility, performance, keybinds, and cross-platform caveats."
+when_to_use: "User asks about PC addons, Minion, ESOUI, controller setup, console limitations, UI, accessibility, performance, or keybinds in ESO."
 ---
 
 # ESO Addon Platform Support

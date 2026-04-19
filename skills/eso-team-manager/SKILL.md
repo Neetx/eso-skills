@@ -1,6 +1,7 @@
 ---
 name: eso-team-manager
 description: "Creates, updates, and uses ESO TEAM.md roster files. Use when managing multiple characters, planned alts, account roles, cross-character dependencies, roster gaps, or account-wide strategy."
+when_to_use: "User manages multiple ESO characters, plans alts, discusses roster roles, cross-character dependencies, or account-wide strategy."
 ---
 
 # ESO Team Manager

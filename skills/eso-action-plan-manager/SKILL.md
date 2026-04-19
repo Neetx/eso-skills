@@ -1,6 +1,7 @@
 ---
 name: eso-action-plan-manager
 description: "Creates, updates, and uses ESO ACTION_PLAN.md files for character roadmaps. Use when the user asks for a plan of action, next steps, weekly plan, project plan, progression roadmap, or coordinated character development across builds, crafting, resources, routine, and farming."
+when_to_use: "User asks for a plan, next steps, weekly plan, roadmap, progression path, or coordinated development for an ESO character."
 ---
 
 # ESO Action Plan Manager

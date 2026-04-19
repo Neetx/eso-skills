@@ -1,6 +1,7 @@
 ---
 name: eso-screenshot-intake
 description: "Extracts ESO information from user-provided screenshots or photos as low-friction input. Use when the user shares inventory, currencies, character sheets, gear, skills, maps, vendors, guilds, builds, or UI screens for saving or analysis."
+when_to_use: "User shares an ESO screenshot or photo for data extraction: inventory, gear, skills, character sheet, map, vendor, or UI screen."
 ---
 
 # ESO Screenshot Intake

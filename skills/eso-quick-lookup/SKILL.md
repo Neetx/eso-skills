@@ -1,6 +1,7 @@
 ---
 name: eso-quick-lookup
 description: "Answers practical one-shot ESO lookup questions about items, sets, mythics, traits, materials, currencies, skills, NPCs, quests, zones, dungeons, arenas, and places. Use when the user asks what something is, where it drops, where to farm it, how to get it, where it is, or what it is used for."
+when_to_use: "User asks what an ESO item, set, mythic, skill, NPC, quest, zone, dungeon, or currency is, where it drops, or how to get it."
 ---
 
 # ESO Quick Lookup

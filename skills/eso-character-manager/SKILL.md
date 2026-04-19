@@ -1,6 +1,7 @@
 ---
 name: eso-character-manager
 description: "Creates, updates, and uses ESO CHARACTER.md files for single-character planning. Use when the user wants to create, grow, audit, optimize, save, or track an ESO character or character concept."
+when_to_use: "User discusses an ESO character identity, race, class, alliance, goals, or wants to create, track, or update a character."
 ---
 
 # ESO Character Manager
@@ -22,7 +23,8 @@ Track identity, platform/server, class, race, alliance, level/CP, roles, goals, 
 2. Collect only missing fields that affect the next decision.
 3. Offer meta, casual, budget, low-complexity, and thematic paths when useful.
 4. Record tradeoffs, not just choices.
-5. Update `CHARACTER.md` only when the user requests saving/tracking or confirms extracted data.
+5. When enough character identity is known (name, class, race, platform, CP), proactively offer to create `CHARACTER.md` — do not wait for the user to ask.
+6. Update `CHARACTER.md` only when the user requests saving/tracking or confirms extracted data.
 
 ## Handoffs
 
@@ -32,6 +34,7 @@ Track identity, platform/server, class, race, alliance, level/CP, roles, goals, 
 - Call `eso-team-manager` when character decisions affect the roster.
 - Call `eso-routine-planner` when the next actions should become a routine.
 - Call `eso-resource-manager` when resources constrain the recommendation.
+- If the user mentions crafting goals for the character, flag `eso-crafting-account-strategy` and `eso-crafting-research-planner`.
 
 ## Output Shape
 

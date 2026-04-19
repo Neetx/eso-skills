@@ -1,6 +1,7 @@
 ---
 name: eso-source-triage
 description: "Classifies ESO sources, verifies claims, and assigns confidence labels. Use when a request involves patch notes, live data, current meta, prices, events, external builds, outdated information, or conflicting ESO sources."
+when_to_use: "Need to verify or classify an ESO source, check patch notes, assess meta claims, or resolve conflicting information."
 ---
 
 # ESO Source Triage

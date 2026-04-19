@@ -1,6 +1,7 @@
 ---
 name: eso-pvp-war-room
 description: "Plans ESO PvP strategy and builds. Use for Cyrodiil, Imperial City, Battlegrounds, dueling, siege, solo, small-scale, group PvP, counters, current meta, campaign behavior, and player psychology."
+when_to_use: "User asks about ESO PvP: Cyrodiil, Imperial City, Battlegrounds, dueling, siege, PvP builds, counters, campaign strategy, or PvP meta."
 ---
 
 # ESO PvP War Room

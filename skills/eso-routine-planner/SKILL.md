@@ -1,6 +1,7 @@
 ---
 name: eso-routine-planner
 description: "Creates, updates, and optimizes ESO ROUTINE.md plans. Use for daily, weekly, event, cross-character, cross-farming, limited-time, casual, efficient, or extreme play routines."
+when_to_use: "User asks for daily, weekly, event, or session routines in ESO, or wants to optimize play time across characters."
 ---
 
 # ESO Routine Planner

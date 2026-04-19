@@ -1,6 +1,7 @@
 ---
 name: eso-lore-quest-guide
 description: "Guides ESO lore, quests, story order, roleplay context, factions, Daedric Princes, recurring NPCs, and spoiler-aware explanations. Use for narrative, lore, quest, and roleplay questions."
+when_to_use: "User asks about ESO lore, quests, story order, factions, Daedric Princes, NPCs, roleplay, or wants spoiler-aware narrative guidance."
 ---
 
 # ESO Lore Quest Guide

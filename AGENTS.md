@@ -3,6 +3,7 @@
 ## Commands
 - Validate all skills: `for d in skills/*; do python3 "$SKILL_CREATOR_DIR/scripts/quick_validate.py" "$d"; done` — requires the `skill-creator` skill installed locally; set `SKILL_CREATOR_DIR` to its path or use the absolute path directly.
 - Build monolithic copy/paste skills: `python3 scripts/build_monolithic_skills.py`
+- Package all skills for release: `python3 scripts/package_all_skills.py` — generates `release/zip/` (Claude.ai upload) and `release/monolithic/` (copy/paste). The `release/` directory is gitignored.
 - Before introducing a recurring command, add it to the relevant project file and update this section.
 - For local inspection, use `rg`, `rg --files`, `ls`, `find`, and targeted file reads. Avoid long inventories when specific paths are enough.
 

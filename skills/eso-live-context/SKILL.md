@@ -1,6 +1,7 @@
 ---
 name: eso-live-context
 description: "Determines whether ESO advice depends on current date, patch, update, PTS/live state, events, vendors, campaigns, Crown Store, or meta shifts. Use for time-sensitive ESO recommendations."
+when_to_use: "Advice depends on current ESO patch, update, PTS cycle, live events, Crown Store rotation, campaign state, or meta shifts."
 ---
 
 # ESO Live Context

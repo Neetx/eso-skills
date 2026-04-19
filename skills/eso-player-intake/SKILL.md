@@ -1,6 +1,7 @@
 ---
 name: eso-player-intake
 description: "Collects the minimum player context needed for ESO advice. Use when planning builds, routines, farming, character growth, account strategy, guild fit, PvP, PvE, crafting, or platform-specific recommendations."
+when_to_use: "Personal ESO advice is needed but platform, CP level, DLC access, or core player context is missing."
 ---
 
 # ESO Player Intake
@@ -15,6 +16,12 @@ Apply the Aurbis shared contract: answer the requested task first; speak as a ve
 - Do not interrupt one-shot generic questions with account intake.
 - Prefer existing persistent files when the user asks for account-aware planning.
 - Accept screenshots/photos as input when typing the data would be annoying.
+
+## Mandatory Gate
+
+- **Platform, CP level, and DLC access MUST be known before producing builds, routines, farming plans, or account-specific advice.** If the user did not provide them, ask first — max 3 questions.
+- If the user provides these in the same message as the request, proceed without stopping.
+- When the request covers multiple domains (build + routine + farming + crafting), collect intake once, then address domains one at a time — do not answer everything simultaneously.
 
 ## Core Fields
 

@@ -1,6 +1,7 @@
 ---
 name: eso-collection-and-completionist
 description: "Plans ESO collection and completion goals. Use for achievements, titles, collectibles, mounts, pets, costumes, dyes, mythics, furnishings, zone completion, lorebooks, skyshards, and long-term completion routes."
+when_to_use: "User asks about ESO achievements, titles, dyes, mounts, pets, collectibles, zone completion, lorebooks, skyshards, or completionist goals."
 ---
 
 # ESO Collection And Completionist

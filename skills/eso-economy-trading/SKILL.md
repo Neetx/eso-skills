@@ -1,6 +1,7 @@
 ---
 name: eso-economy-trading
 description: "Analyzes ESO economy, trading, selling, buying, liquidity, price confidence, guild traders, flipping, and farming for profit. Use when the user asks what to sell, keep, buy, farm, list, or price."
+when_to_use: "User asks about ESO gold making, prices, guild traders, flipping, selling, buying, listing, or farming for profit."
 ---
 
 # ESO Economy Trading

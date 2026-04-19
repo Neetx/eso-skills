@@ -1,6 +1,7 @@
 ---
 name: eso-crafting-account-strategy
 description: "Plans ESO account-level crafting strategy. Use for writs, master writs, motifs, furnishing crafting, set stations, transmute, reconstruction, crafting roles, and account crafter responsibilities."
+when_to_use: "User asks about ESO crafting writs, master writs, motifs, set stations, transmutation, reconstruction, or account crafter planning."
 ---
 
 # ESO Crafting Account Strategy

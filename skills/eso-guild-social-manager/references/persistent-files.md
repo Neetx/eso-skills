@@ -4,9 +4,13 @@ Use this reference when creating or updating player-state data.
 
 ## Storage Modes
 
-- `Workspace Mode` is the default when the host provides a writable workspace. Create or update the Markdown files at the paths below.
-- `Chat-State Mode` is the fallback when no writable workspace exists. Keep the data in the chat as named state blocks; do not offer downloads, attachments, or fake saved files.
-- In both modes, the Markdown structure remains the canonical data format.
+Choose the first mode that applies:
+
+1. **Workspace Mode** — the host provides a writable workspace (coding agent, Claude Code, Cursor). Create or update the Markdown files at the paths below.
+2. **Projects Mode** — the user is working inside a Claude Project. Use artifacts to hold the player files. Save critical state summaries (roster overview, character list, CP level, platform) to the project instructions so they persist across conversations. Never offer file downloads as the primary persistence method.
+3. **Chat-State Mode** — no workspace and no project. Keep the data in the current chat as named state blocks. Do not offer downloads, attachments, or fake saved files. Remind the user that data will not survive past this conversation.
+
+In all modes, the Markdown structure remains the canonical data format.
 
 ## Location
 

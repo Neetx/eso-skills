@@ -1,6 +1,7 @@
 ---
 name: eso-farming-router
 description: "Plans ESO farming routes and acquisition order. Use when the user needs gear, mythic leads, antiquities, motifs, materials, gold, transmute crystals, skill points, event tickets, achievements, or efficient farm paths."
+when_to_use: "User asks where to farm gear, leads, motifs, materials, gold, transmute crystals, skill points, or needs an efficient farm route in ESO."
 ---
 
 # ESO Farming Router

@@ -1,6 +1,7 @@
 ---
 name: eso-content-creator-social-manager
 description: "Creates, updates, and uses ESO CREATORS.md files for content creator discovery and tracking. Use when evaluating creators, channels, videos, guides, reliability, platform fit, or creator communities."
+when_to_use: "User asks about ESO content creators, YouTube or Twitch channels, build guides from creators, or wants to track creator recommendations."
 ---
 
 # ESO Content Creator Social Manager

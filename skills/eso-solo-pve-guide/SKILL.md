@@ -1,6 +1,7 @@
 ---
 name: eso-solo-pve-guide
 description: "Guides ESO solo and open-world PvE. Use for solo arenas, overland zones, world bosses, delves, public dungeons, quests, Infinite Archive, companions, survivability, and solo farming."
+when_to_use: "User asks about ESO solo content: solo arenas, overland, world bosses, delves, public dungeons, Infinite Archive, companions, or solo builds."
 ---
 
 # ESO Solo PvE Guide

@@ -1,6 +1,7 @@
 ---
 name: eso-combat-mechanics
 description: "Explains and applies ESO combat mechanics. Use for rotations, weaving, buffs, debuffs, penetration, sustain, mitigation, healing, taunt, interrupts, dodge, block, execute, status effects, and performance diagnosis."
+when_to_use: "User asks how ESO combat works: rotation, weaving, buffs, debuffs, penetration, sustain, mitigation, healing, taunt, dodge, block, or execute."
 ---
 
 # ESO Combat Mechanics

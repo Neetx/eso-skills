@@ -1,6 +1,7 @@
 ---
 name: eso-group-pve-guide
 description: "Guides ESO group PvE content. Use for dungeons, veteran dungeons, trials, hard modes, trifectas, raid leading, group roles, mechanics, callouts, wipe prevention, and group composition."
+when_to_use: "User asks about ESO group dungeons, trials, veteran content, hard modes, trifectas, raid mechanics, group composition, or callouts."
 ---
 
 # ESO Group PvE Guide

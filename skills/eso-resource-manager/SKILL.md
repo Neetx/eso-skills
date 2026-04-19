@@ -1,6 +1,7 @@
 ---
 name: eso-resource-manager
 description: "Creates, updates, and uses ESO RESOURCES.md files for currencies, materials, consumables, and account resources. Use when tracking, planning, spending, farming, or analyzing owned ESO resources."
+when_to_use: "User wants to track, plan, spend, farm, or analyze ESO currencies, materials, consumables, or account resources."
 ---
 
 # ESO Resource Manager

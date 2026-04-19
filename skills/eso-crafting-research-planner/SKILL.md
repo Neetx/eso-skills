@@ -1,6 +1,7 @@
 ---
 name: eso-crafting-research-planner
 description: "Creates and optimizes ESO RESEARCH.md trait research plans. Use for crafting trait order, research timers, scroll usage, item priority, crafter goals, future builds, and efficient research queues."
+when_to_use: "User asks about ESO trait research order, research timers, scrolls, crafting traits, or optimizing research queues."
 ---
 
 # ESO Crafting Research Planner
