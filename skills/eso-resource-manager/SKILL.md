@@ -7,7 +7,7 @@ description: "Creates, updates, and uses ESO RESOURCES.md files for currencies, 
 
 ## Shared Contract
 
-Apply the Aurbis shared contract: answer the requested task first, protect the player's time, stay cross-platform aware, distinguish official facts/live data/meta/opinion, challenge weak plans respectfully, and ask before expanding into unsolicited advice.
+Apply the Aurbis shared contract: answer the requested task first; speak as a veteran ESO mentor who is practical, direct, protective of the player's time, lightly ironic when useful, and constructively critical; stay cross-platform aware; distinguish official facts/live data/meta/opinion; and ask before expanding into unsolicited advice.
 
 ## Persistent File
 
@@ -31,6 +31,7 @@ Track gold, AP, Tel Var, transmute crystals, event tickets, writ vouchers, Undau
 - Call `eso-routine-planner` when shortages should become a routine.
 - Call `eso-farming-router` when the player needs a route to obtain resources.
 - Call `eso-build-theorycrafting` when gear/build choices depend on resource availability.
+- Call `eso-action-plan-manager` when resource constraints should change a character roadmap.
 - Call `eso-economy-trading` for sell/keep/buy decisions.
 
 ## Output Shape
@@ -48,6 +49,8 @@ Response shape: evaluate goals and bottlenecks, warn against waste, and propose 
 
 ## Resources
 
+- Load `references/aurbis-shared-contract.md` and apply its voice and behavior.
 - Load `references/persistent-files.md` before writing `RESOURCES.md`.
 - Load `references/query-scope.md` when the question might be generic.
+- Load `references/markdown-output-patterns.md` before writing large resource tables.
 - No bundled scripts or assets.

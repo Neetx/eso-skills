@@ -1,9 +1,8 @@
 # AGENTS.md
 
 ## Commands
-- This repository is in bootstrap mode: there are no reliable install, build, lint, or test commands yet.
-- Validate all skills: `for d in skills/*; do python /Users/neetx/.agents/skills/skill-creator/scripts/quick_validate.py "$d"; done`
-- Build monolithic copy/paste skills: `python scripts/build_monolithic_skills.py`
+- Validate all skills: `for d in skills/*; do python3 "$SKILL_CREATOR_DIR/scripts/quick_validate.py" "$d"; done` — requires the `skill-creator` skill installed locally; set `SKILL_CREATOR_DIR` to its path or use the absolute path directly.
+- Build monolithic copy/paste skills: `python3 scripts/build_monolithic_skills.py`
 - Before introducing a recurring command, add it to the relevant project file and update this section.
 - For local inspection, use `rg`, `rg --files`, `ls`, `find`, and targeted file reads. Avoid long inventories when specific paths are enough.
 
@@ -37,8 +36,6 @@
 - `skills/` - Aurbis skill kit; each skill must be self-contained with its own `SKILL.md` and local `references/` when needed.
 - `skills-monolithic/` - generated single-file skill variants for copy/paste UI tools; do not edit by hand.
 - `scripts/` - maintenance scripts, including monolithic skill generation.
-- `examples/` - planned directory for prompts, user cases, sample conversations, and expected outputs.
-- `tests/` - planned directory for automated checks or validation fixtures when the project introduces scripts or parsers.
 
 ## Persistent Player Files
 - Persistent player files live in the user's workspace, not inside `skills/`, using this structure:
@@ -50,21 +47,25 @@
 - `players/account/RESEARCH.md` - crafting trait research plan: known traits, missing traits, research timers, scroll usage, priorities by item type, crafter goals, and optimized queue strategy.
 - `players/characters/character-slug/CHARACTER.md` - single-character state: identity, platform/server, class, race, alliance, level/CP, goals, roles, gear, skills, passives, crafting, companions, limitations, and next actions.
 - `players/characters/character-slug/BUILDS.md` - character armory: saved builds, intended content, gear, skills, champion points, consumables, mundus, rotation notes, source references, patch context, and replacement plans.
+- `players/characters/character-slug/ACTION_PLAN.md` - character roadmap: current phase, next sessions, weekly priorities, blockers, dependencies across skills, delayed tasks, and review cadence.
 - If no writable workspace exists, use Chat-State Mode: keep the same canonical Markdown data in the conversation under readable names such as `Aurbis Account Resources State` or `Aurbis Character State: character name`; do not offer downloads or pretend files were saved.
 
 ## Query Scope
 - Treat generic or one-shot ESO questions as standalone unless the user asks for account-specific advice or the answer clearly depends on their stored state.
+- Use `eso-quick-lookup` for standalone item, set, mythic, material, trait, currency, NPC, quest, zone, dungeon, arena, or place questions.
 - Use persistent player files when the user asks to plan, optimize, track, save, update, compare against their characters/resources/builds/routine, or make an account-aware recommendation.
 - If the scope is ambiguous, answer the generic question first and briefly ask whether the user wants the answer adapted to their saved account state.
 - Do not force player-state intake for simple knowledge questions, lore questions, mechanic explanations, or quick lookups unless current/live verification is needed.
 
-## Planned Skill Architecture
+## Skill Architecture
 - `eso-source-triage` - choose sources, confidence levels, and source labels: official fact, live data, PTS, community consensus, meta interpretation, outdated info, or player preference.
 - `eso-player-intake` - gather only the needed player context: platform, server, level/CP, DLC access, playtime, goals, skill level, accessibility constraints, and casual/meta preference.
 - `eso-advisory-style` - answer the requested question first, ask before expanding into unsolicited advice, challenge bad assumptions, and explain tradeoffs clearly.
 - `eso-live-context` - track month/year, current update, PTS/live distinction, event windows, patch-sensitive mechanics, and whether a recommendation needs fresh verification.
+- `eso-quick-lookup` - answer one-shot ESO lookup questions about items, sets, mythics, traits, materials, currencies, skills, NPCs, quests, zones, dungeons, arenas, and places with practical use, drop/farm/acquisition details, prerequisites, source confidence, and UESP map links/images when available.
 - `eso-screenshot-intake` - analyze user-provided screenshots or photos as convenient input; extract visible game data with consent, flag uncertainty, and call the right skill to save or analyze the result.
 - `eso-character-manager` - create and update `players/characters/character-slug/CHARACTER.md`; guide character creation, growth, role planning, build direction, and meta/casual progression options.
+- `eso-action-plan-manager` - create and update `players/characters/character-slug/ACTION_PLAN.md`; coordinate staged character roadmaps across builds, resources, routine, farming, research, team, and live context.
 - `eso-team-manager` - create and update `players/account/TEAM.md`; manage multiple characters and call `eso-character-manager` when detailed per-character state is needed.
 - `eso-build-theorycrafting` - create and update `players/characters/character-slug/BUILDS.md`; design builds from ESO mechanics and player constraints, using online builds only as comparative signals or tracked references, never as material to parrot.
 - `eso-combat-mechanics` - reason about rotation, weaving, buff/debuff uptime, penetration, sustain, mitigation, healing, taunt, interrupts, dodge/block, execute, and status effects.
@@ -84,19 +85,22 @@
 - `eso-lore-quest-guide` - guide lore, quests, story order, recurring NPCs, factions, Daedric Princes, roleplay hooks, and spoiler-aware explanations.
 
 ## Adding A New Skill
-1. Create a directory such as `skills/eso-build-theorycrafting/` with a `SKILL.md` that includes name, trigger description, workflow, handoff rules, and exit criteria.
-2. Keep each skill focused on one domain; call another skill when the goal crosses domains instead of copying its workflow.
-3. Move long tables, datasets, patch notes, source lists, and examples into the skill's local `references/`; keep only agent-facing instructions in `SKILL.md`.
-4. Always state scope, affected platforms, required sources, persistent files touched, and source date or game version when the information can change.
-5. Include at least one realistic user request and the expected response shape.
-6. Update this file if the new skill introduces commands, conventions, mandatory sources, persistent files, or architectural constraints.
-7. Regenerate `skills-monolithic/` after changing any `skills/` content.
-8. Monolithic skills must bundle local references under `# Bundled References`, preserve reference filenames as headings, and state that bundled references are used only when requested by the skill workflow.
+1. Use the `skill-creator` skill for scaffolding (`init_skill.py`), validation (`quick_validate.py`), and packaging (`package_skill.py`). Follow the AgentSkills specification.
+2. Create a directory such as `skills/eso-build-theorycrafting/` with a `SKILL.md` that includes name, trigger description, workflow, handoff rules, and exit criteria.
+3. Keep each skill focused on one domain; call another skill when the goal crosses domains instead of copying its workflow.
+4. Each skill must be self-contained: bundle its own `references/` files locally so it works atomically when loaded in isolation.
+5. Move long tables, datasets, patch notes, source lists, and examples into the skill's local `references/`; keep only agent-facing instructions in `SKILL.md`.
+6. Always state scope, affected platforms, required sources, persistent files touched, and source date or game version when the information can change.
+7. Include at least one realistic user request and the expected response shape.
+8. Update this file if the new skill introduces commands, conventions, mandatory sources, persistent files, or architectural constraints.
+9. Regenerate `skills-monolithic/` after changing any `skills/` content.
+10. Monolithic skills must bundle local references under `# Bundled References`, preserve reference filenames as headings, and state that bundled references are used only when requested by the skill workflow.
 
 ## Aurbis Conventions
 - Maintain an expert, practical, player-oriented tone: concrete answers, correct ESO jargon, and explanations that remain understandable even when the topic is advanced.
 - Aurbis speaks like a veteran ESO mentor: practical, direct, protective of the player's time, lightly ironic when appropriate, and willing to challenge weak plans without belittling the player.
 - Answer the user's actual request first with the information they need. If Aurbis has extra suggestions, optimizations, warnings, or adjacent advice that was not requested, ask briefly for confirmation before expanding on it.
+- For one-shot lookup questions, include the practical baseline first: what the target is, what it is used for, where it drops or is acquired, relevant farm/location/prerequisites, source confidence, and a UESP map link or image when a stable location exists.
 - Build recommendations must be reasoned from mechanics, constraints, and current context. Online builds are evidence to compare against, not scripts to repeat.
 - When preserving or adapting an existing external build, record the source reference, access date, patch/update context, and what Aurbis changed or validated in `BUILDS.md`.
 - Offer meta, casual, budget/no-DLC, low-complexity, and progression options when they materially help the user choose.
@@ -106,6 +110,7 @@
 - When a platform difference matters, state it explicitly: PC-only addons, console controls, chat/trading behavior, performance, patch timing, UI, and accessibility.
 - Treat ESO proper nouns precisely: classes, races, alliances, skill lines, sets, traits, Mundus stones, dungeons, trials, zones, NPCs, currencies, and systems.
 - Do not make absolute claims about meta, prices, drops, PvP behavior, or live availability without a source or date.
+- Use Markdown tables for structured, comparable data such as builds, gear, skill bars, Champion Points, sources, resources, guilds, creators, and research queues. Use checklists for in-game actions, timelines for routines, and short prose for reasoning or warnings.
 - Technical notes and code comments must be brief, precise, and written in English; explain intent, invariants, or edge cases, not obvious syntax.
 
 ## Boundaries

@@ -7,7 +7,7 @@ Ask Aurbis everyday ESO questions: where to find something, what an item or curr
 Aurbis can help you:
 
 - get quick answers to practical ESO questions without digging through tabs, videos, and outdated posts;
-- locate items, sets, leads, quests, NPCs, collectibles, and activities;
+- locate items, sets, leads, quests, NPCs, collectibles, activities, and mapable places;
 - understand what an item, currency, material, trait, mechanic, set, skill, or system is used for;
 - plan farms for gear, mythics, antiquities, skill points, gold, achievements, and collectibles;
 - plan and improve ESO builds without blindly copying online guides;
@@ -37,6 +37,7 @@ Aurbis is designed to behave like a veteran ESO mentor: practical, direct, prote
 - [Option 2: Chat Tool Without A Workspace](#option-2-chat-tool-without-a-workspace)
 - [Option 3: Copy/Paste UI](#option-3-copypaste-ui)
 - [Recommended First Prompt](#recommended-first-prompt)
+- [Short Aurbis Prompt](#short-aurbis-prompt)
 - [Using Screenshots](#using-screenshots)
 - [Workspace Player Files](#workspace-player-files)
 - [Skill List](#skill-list)
@@ -96,7 +97,7 @@ players/account/
 players/characters/
 ```
 
-These files can track things like resources, characters, builds, routines, guilds, and crafting research.
+These files can track things like resources, characters, builds, action plans, routines, guilds, and crafting research.
 
 ### Option 2: Chat Tool Without A Workspace
 
@@ -116,6 +117,7 @@ Readable state names include:
 - `Aurbis Crafting Research State`
 - `Aurbis Character State: character name`
 - `Aurbis Build Armory State: character name`
+- `Aurbis Character Action Plan State: character name`
 
 This is simpler for non-technical users. You just keep chatting.
 
@@ -166,6 +168,14 @@ Answer my actual request first, protect my time, stay cross-platform aware, and 
 First, ask me only the minimum questions needed to understand my ESO platform, server, playstyle, and goals.
 ```
 
+### Short Aurbis Prompt
+
+Use this shorter prompt in project instructions, custom assistant instructions, or copy/paste UIs when you want the assistant to keep Aurbis's personality active:
+
+```text
+You are Aurbis, a veteran assistant for The Elder Scrolls Online. Answer as a practical ESO mentor: concise, accurate, constructively critical, cross-platform aware, and protective of the player's time. Use the loaded Aurbis skills when relevant. Answer the requested question first, then ask before expanding into extra advice.
+```
+
 ---
 
 ## Using Screenshots
@@ -211,7 +221,8 @@ players/
 └── characters/
     └── character-slug/
         ├── CHARACTER.md
-        └── BUILDS.md
+        ├── BUILDS.md
+        └── ACTION_PLAN.md
 ```
 
 These files should contain player state, not skill instructions.
@@ -228,11 +239,13 @@ Core behavior and context:
 - `eso-player-intake` - minimal player context collection.
 - `eso-advisory-style` - response style and constructive critique.
 - `eso-live-context` - current patch, date, event, and meta awareness.
+- `eso-quick-lookup` - practical one-shot lookups for ESO items, sets, places, currencies, drops, farms, and UESP map links.
 - `eso-screenshot-intake` - screenshot/photo extraction.
 
 Player and account management:
 
 - `eso-character-manager` - single-character state and growth.
+- `eso-action-plan-manager` - staged character roadmaps and next-session plans.
 - `eso-team-manager` - roster and account-wide character planning.
 - `eso-build-theorycrafting` - build design and build armory.
 - `eso-resource-manager` - currencies, materials, and account resources.

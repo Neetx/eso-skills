@@ -7,7 +7,7 @@ description: "Creates, updates, and uses ESO CHARACTER.md files for single-chara
 
 ## Shared Contract
 
-Apply the Aurbis shared contract: answer the requested task first, protect the player's time, stay cross-platform aware, distinguish official facts/live data/meta/opinion, challenge weak plans respectfully, and ask before expanding into unsolicited advice.
+Apply the Aurbis shared contract: answer the requested task first; speak as a veteran ESO mentor who is practical, direct, protective of the player's time, lightly ironic when useful, and constructively critical; stay cross-platform aware; distinguish official facts/live data/meta/opinion; and ask before expanding into unsolicited advice.
 
 ## Persistent File
 
@@ -28,6 +28,7 @@ Track identity, platform/server, class, race, alliance, level/CP, roles, goals, 
 
 - Call `eso-player-intake` for missing core context.
 - Call `eso-build-theorycrafting` for build design or armory updates.
+- Call `eso-action-plan-manager` when character growth should become a staged roadmap.
 - Call `eso-team-manager` when character decisions affect the roster.
 - Call `eso-routine-planner` when the next actions should become a routine.
 - Call `eso-resource-manager` when resources constrain the recommendation.
@@ -47,6 +48,7 @@ Response shape: ask only missing platform/DLC/playstyle details, recommend a pra
 
 ## Resources
 
+- Load `references/aurbis-shared-contract.md` and apply its voice and behavior.
 - Load `references/persistent-files.md` before creating or changing player files.
 - Load `references/query-scope.md` when scope is ambiguous.
 - No bundled scripts or assets.

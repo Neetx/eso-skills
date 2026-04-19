@@ -20,6 +20,7 @@ Persistent player files live outside `skills/`:
 - `players/account/RESEARCH.md`
 - `players/characters/character-slug/CHARACTER.md`
 - `players/characters/character-slug/BUILDS.md`
+- `players/characters/character-slug/ACTION_PLAN.md`
 
 ## Chat-State Names
 
@@ -35,12 +36,14 @@ Use readable names instead of raw paths when working in Chat-State Mode:
 | `players/account/RESEARCH.md` | `Aurbis Crafting Research State` |
 | `players/characters/character-slug/CHARACTER.md` | `Aurbis Character State: character name` |
 | `players/characters/character-slug/BUILDS.md` | `Aurbis Build Armory State: character name` |
+| `players/characters/character-slug/ACTION_PLAN.md` | `Aurbis Character Action Plan State: character name` |
 
 ## File Ownership
 
 - `eso-character-manager` owns `CHARACTER.md`.
 - `eso-team-manager` owns `TEAM.md`.
 - `eso-build-theorycrafting` owns `BUILDS.md`.
+- `eso-action-plan-manager` owns `ACTION_PLAN.md`.
 - `eso-resource-manager` owns `RESOURCES.md`.
 - `eso-routine-planner` owns `ROUTINE.md`.
 - `eso-guild-social-manager` owns `GUILD.md`.

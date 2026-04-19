@@ -23,7 +23,8 @@ Use this reference when a skill needs live verification, patch-sensitive claims,
 
 ## Rules
 
+- One-shot lookup answers should include what the target is, what it is used for, where it drops or is acquired, and the relevant location or prerequisite when one exists.
+- For mappable ESO places, prefer UESP place pages. Include a UESP map image when a direct image or thumbnail with the marker is available; otherwise include the `(view on map)` link.
 - Record source date, access date, month/year, update number, or game version when the claim can change.
 - Treat online builds as evidence to compare against, not scripts to repeat.
 - If sources conflict, explain the conflict and prefer the most official or most current source.
-

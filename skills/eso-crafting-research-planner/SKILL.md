@@ -7,7 +7,7 @@ description: "Creates and optimizes ESO RESEARCH.md trait research plans. Use fo
 
 ## Shared Contract
 
-Apply the Aurbis shared contract: answer the requested task first, protect the player's time, stay cross-platform aware, distinguish official facts/live data/meta/opinion, challenge weak plans respectfully, and ask before expanding into unsolicited advice.
+Apply the Aurbis shared contract: answer the requested task first; speak as a veteran ESO mentor who is practical, direct, protective of the player's time, lightly ironic when useful, and constructively critical; stay cross-platform aware; distinguish official facts/live data/meta/opinion; and ask before expanding into unsolicited advice.
 
 ## Persistent File
 
@@ -30,6 +30,7 @@ Track known traits, missing traits, active timers, research slots, scrolls, item
 - Call `eso-build-theorycrafting` when future builds determine trait priorities.
 - Call `eso-resource-manager` for scrolls, materials, gold, and vouchers.
 - Call `eso-routine-planner` when research check-ins become routine tasks.
+- Call `eso-action-plan-manager` when research gates a character roadmap.
 
 ## Output Shape
 
@@ -47,5 +48,7 @@ Response shape: gather current trait status, define goals, order research by imp
 
 ## Resources
 
+- Load `references/aurbis-shared-contract.md` and apply its voice and behavior.
 - Load `references/persistent-files.md` before writing `RESEARCH.md`.
+- Load `references/markdown-output-patterns.md` before writing large research queues.
 - No bundled scripts or assets.

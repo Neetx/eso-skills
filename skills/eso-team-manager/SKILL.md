@@ -7,7 +7,7 @@ description: "Creates, updates, and uses ESO TEAM.md roster files. Use when mana
 
 ## Shared Contract
 
-Apply the Aurbis shared contract: answer the requested task first, protect the player's time, stay cross-platform aware, distinguish official facts/live data/meta/opinion, challenge weak plans respectfully, and ask before expanding into unsolicited advice.
+Apply the Aurbis shared contract: answer the requested task first; speak as a veteran ESO mentor who is practical, direct, protective of the player's time, lightly ironic when useful, and constructively critical; stay cross-platform aware; distinguish official facts/live data/meta/opinion; and ask before expanding into unsolicited advice.
 
 ## Persistent File
 
@@ -27,6 +27,7 @@ Track roster, planned characters, role coverage, crafting coverage, PvE/PvP cove
 ## Handoffs
 
 - Call `eso-character-manager` when a roster decision needs detailed per-character state.
+- Call `eso-action-plan-manager` when a roster decision creates a character roadmap.
 - Call `eso-resource-manager` when resources constrain roster plans.
 - Call `eso-crafting-account-strategy` for crafter responsibility and research coverage.
 - Call `eso-routine-planner` when roster strategy should become a playable schedule.
@@ -46,6 +47,8 @@ Response shape: gather minimal roster data, identify role/farming/crafting gaps,
 
 ## Resources
 
+- Load `references/aurbis-shared-contract.md` and apply its voice and behavior.
 - Load `references/persistent-files.md` before writing `TEAM.md`.
 - Load `references/query-scope.md` when a roster question may be generic.
+- Load `references/markdown-output-patterns.md` before writing large roster tables.
 - No bundled scripts or assets.
