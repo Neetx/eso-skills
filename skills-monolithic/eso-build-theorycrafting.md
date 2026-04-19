@@ -26,7 +26,7 @@ Track saved builds, target content, role, gear, traits, enchants, skills, champi
 5. Use online builds only as comparative evidence or tracked references.
 6. If adapting an external build, record URL/title, access date, patch/update context, preserved choices, Aurbis changes, and reason for changes.
 7. Use Markdown tables for build summaries, gear slots, skill bars, Champion Points, and source tracking when writing `BUILDS.md`; use lists for rotations, priorities, and warnings.
-8. **Workspace Mode:** save to `BUILDS.md` automatically when delivering a build — do not ask. Also create `CHARACTER.md` if it does not exist and enough identity is known. **Other modes:** ask before saving.
+8. **Workspace Mode:** save to `BUILDS.md` automatically when delivering a build — do not ask. Also call `eso-character-manager` to create `CHARACTER.md` if it does not exist and enough identity is known. **Other modes:** ask before saving.
 
 ## Handoffs
 
@@ -37,6 +37,7 @@ Track saved builds, target content, role, gear, traits, enchants, skills, champi
 - Call `eso-combat-mechanics` for rotation and performance reasoning.
 - Call `eso-group-pve-guide`, `eso-solo-pve-guide`, or `eso-pvp-war-room` for content-specific constraints.
 - If the user mentions crafting as a character goal, proactively load `eso-crafting-account-strategy` and `eso-crafting-research-planner`.
+- When delivering a build to a player who does not yet have the gear (new build, progression, low CP), chain to `eso-farming-router` for acquisition routing and `eso-action-plan-manager` to save the progression as `ACTION_PLAN.md`.
 
 ## Output Shape
 
