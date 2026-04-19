@@ -40,6 +40,7 @@
 
 ## Persistent Player Files
 - Persistent player files live in the user's workspace, not inside `skills/`, using this structure:
+- These are the only files Aurbis creates in the player workspace. Do not create guides, summaries, tutorials, or any other file not listed here.
 - `players/account/TEAM.md` - account or roster state: all characters, planned characters, role coverage, crafting coverage, farming responsibilities, cross-character dependencies, and account-wide goals.
 - `players/account/RESOURCES.md` - account resources: gold, currencies, materials, consumables, upgrade materials, keys, vouchers, event tickets, Tel Var, Alliance Points, transmute crystals, Seals, Crowns/Crown Gems when relevant, and spending/farming priorities.
 - `players/account/ROUTINE.md` - daily, weekly, event, and session plans for one character, selected characters, or the whole roster, including time budget and cross-farming strategy.

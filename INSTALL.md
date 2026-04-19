@@ -92,6 +92,8 @@ For developers using Claude Code, Cursor, VS Code + Copilot, Windsurf, or simila
 4. Create a `players/` directory in the workspace root.
 5. Ask Aurbis to help you with your ESO characters.
 
+> **Dev note:** Codex with GPT 5.4 currently delivers the best coding agent experience with Aurbis — it follows skill chaining, identity, and file persistence most reliably.
+
 ### How Data Persists
 
 Aurbis writes Markdown files directly to `players/` in your workspace. These files are version-controlled and survive indefinitely.

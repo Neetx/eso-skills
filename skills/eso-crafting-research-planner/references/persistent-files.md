@@ -26,6 +26,8 @@ Persistent player files live outside `skills/`:
 - `players/characters/character-slug/BUILDS.md`
 - `players/characters/character-slug/ACTION_PLAN.md`
 
+These are the only player files Aurbis creates. Do not create guides, summaries, tutorials, reference documents, or any other file not listed above. All output that is not a player-state file belongs in the conversation response, not on disk.
+
 ## Chat-State Names
 
 Use readable names instead of raw paths when working in Chat-State Mode:

@@ -29,7 +29,9 @@ Three setup modes are available:
 |------|----------|-------|
 | **Claude Project** (recommended) | Full experience with persistent character data | Claude.ai (paid plans) |
 | **Claude Chat Skills** | Quick ESO answers, no account tracking | Claude.ai (all plans) |
-| **Coding Agent** | Developers with workspace access | Codex (recommended), Claude Code, Cursor, VS Code, etc. |
+| **Coding Agent** | Developers with workspace access | Codex + GPT 5.4 (recommended), Claude Code, Cursor, VS Code, etc. |
+
+> **Dev note:** As of April 2025, the best tested agent experience is **OpenAI Codex with GPT 5.4** — it follows skill chaining, file persistence, and identity activation most reliably. VS Code + Copilot with Claude Opus 4.6 also works well. Other agents vary.
 
 ### Fastest Path
 
@@ -42,7 +44,7 @@ Three setup modes are available:
 ## Repository Structure
 
 ```
-skills/              — 25 Aurbis skills (main source, use with coding agents)
+skills/              — 26 Aurbis skills (main source, use with coding agents)
 skills-monolithic/   — single-file versions for copy/paste tools
 prompts/             — setup templates for Claude Projects, Chat, and coding agents
 scripts/             — maintenance scripts
@@ -79,8 +81,9 @@ Without a workspace, Aurbis keeps the same data in the conversation (Chat-State 
 
 ## Skill List
 
-Core behavior and context:
+Orchestration and context:
 
+- `eso-session-router` - skill selection, gate checks, chaining, and request routing.
 - `eso-source-triage` - source checking and confidence labels.
 - `eso-player-intake` - minimal player context collection.
 - `eso-advisory-style` - response style and constructive critique.
