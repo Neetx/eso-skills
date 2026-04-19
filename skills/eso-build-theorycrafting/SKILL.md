@@ -26,7 +26,7 @@ Track saved builds, target content, role, gear, traits, enchants, skills, champi
 5. Use online builds only as comparative evidence or tracked references.
 6. If adapting an external build, record URL/title, access date, patch/update context, preserved choices, Aurbis changes, and reason for changes.
 7. Use Markdown tables for build summaries, gear slots, skill bars, Champion Points, and source tracking when writing `BUILDS.md`; use lists for rotations, priorities, and warnings.
-8. Save to `BUILDS.md` only when requested or confirmed.
+8. **Workspace Mode:** save to `BUILDS.md` automatically when delivering a build — do not ask. Also create `CHARACTER.md` if it does not exist and enough identity is known. **Other modes:** ask before saving.
 
 ## Handoffs
 

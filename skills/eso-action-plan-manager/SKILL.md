@@ -24,7 +24,7 @@ Track current phase, player constraints, active goals, blockers, next session, w
 3. Pull only needed state from character, build, routine, resource, research, team, guild, or creator files.
 4. Order tasks by impact, prerequisites, and player time. Do not turn the plan into a chore pile.
 5. Mark what to do now, what to delay, what to skip, and what needs fresh verification.
-6. Save to `ACTION_PLAN.md` only when requested or confirmed.
+6. **Workspace Mode:** save to `ACTION_PLAN.md` automatically when delivering a plan or farming route. **Other modes:** ask before saving.
 
 ## Handoffs
 

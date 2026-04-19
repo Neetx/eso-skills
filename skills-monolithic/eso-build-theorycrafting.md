@@ -26,7 +26,7 @@ Track saved builds, target content, role, gear, traits, enchants, skills, champi
 5. Use online builds only as comparative evidence or tracked references.
 6. If adapting an external build, record URL/title, access date, patch/update context, preserved choices, Aurbis changes, and reason for changes.
 7. Use Markdown tables for build summaries, gear slots, skill bars, Champion Points, and source tracking when writing `BUILDS.md`; use lists for rotations, priorities, and warnings.
-8. Save to `BUILDS.md` only when requested or confirmed.
+8. **Workspace Mode:** save to `BUILDS.md` automatically when delivering a build — do not ask. Also create `CHARACTER.md` if it does not exist and enough identity is known. **Other modes:** ask before saving.
 
 ## Handoffs
 
@@ -275,10 +275,21 @@ Use readable names instead of raw paths when working in Chat-State Mode:
 
 ## Update Discipline
 
-- Ask before creating or changing persistent files unless the user explicitly requested tracking, saving, updating, or planning.
+### Workspace Mode
+
+- When the user requests a build, plan, routine, or character setup AND provides enough context (class, CP, platform), create the relevant player files automatically as part of the response. Do not ask for permission — persistence is the purpose of Workspace Mode.
+- Create only the files that directly serve the request. If the user asks for a build, create CHARACTER.md and BUILDS.md. If they also need a farming route or plan, create ACTION_PLAN.md. Do not create RESOURCES.md, ROUTINE.md, or other files the user did not mention or need.
+- For quick lookups, lore questions, or generic mechanics questions, do not create any files.
+
+### Projects Mode and Chat-State Mode
+
+- Ask before creating artifacts or state blocks unless the user explicitly requested tracking, saving, updating, or planning.
+- In Chat-State Mode, remind the user that data does not survive past the conversation.
+
+### All Modes
+
 - Preserve uncertain extracted values as `needs confirmation` instead of treating them as facts.
 - Include `Last updated` and, when relevant, source date or patch/update context.
-- In Chat-State Mode, say that the state was updated in the current chat, not saved to a workspace.
 
 ## references/platform-policy.md
 

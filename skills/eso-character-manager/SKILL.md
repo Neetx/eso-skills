@@ -23,8 +23,8 @@ Track identity, platform/server, class, race, alliance, level/CP, roles, goals, 
 2. Collect only missing fields that affect the next decision.
 3. Offer meta, casual, budget, low-complexity, and thematic paths when useful.
 4. Record tradeoffs, not just choices.
-5. When enough character identity is known (name, class, race, platform, CP), proactively offer to create `CHARACTER.md` — do not wait for the user to ask.
-6. Update `CHARACTER.md` only when the user requests saving/tracking or confirms extracted data.
+5. **Workspace Mode:** when enough character identity is known (class, race, platform, CP), create `CHARACTER.md` automatically — do not ask. **Other modes:** offer to create it.
+6. Update `CHARACTER.md` when the user provides new data or when another skill (build, plan, routine) creates related files.
 
 ## Handoffs
 

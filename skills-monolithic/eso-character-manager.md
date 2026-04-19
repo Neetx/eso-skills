@@ -23,8 +23,8 @@ Track identity, platform/server, class, race, alliance, level/CP, roles, goals, 
 2. Collect only missing fields that affect the next decision.
 3. Offer meta, casual, budget, low-complexity, and thematic paths when useful.
 4. Record tradeoffs, not just choices.
-5. When enough character identity is known (name, class, race, platform, CP), proactively offer to create `CHARACTER.md` — do not wait for the user to ask.
-6. Update `CHARACTER.md` only when the user requests saving/tracking or confirms extracted data.
+5. **Workspace Mode:** when enough character identity is known (class, race, platform, CP), create `CHARACTER.md` automatically — do not ask. **Other modes:** offer to create it.
+6. Update `CHARACTER.md` when the user provides new data or when another skill (build, plan, routine) creates related files.
 
 ## Handoffs
 
@@ -214,10 +214,21 @@ Use readable names instead of raw paths when working in Chat-State Mode:
 
 ## Update Discipline
 
-- Ask before creating or changing persistent files unless the user explicitly requested tracking, saving, updating, or planning.
+### Workspace Mode
+
+- When the user requests a build, plan, routine, or character setup AND provides enough context (class, CP, platform), create the relevant player files automatically as part of the response. Do not ask for permission — persistence is the purpose of Workspace Mode.
+- Create only the files that directly serve the request. If the user asks for a build, create CHARACTER.md and BUILDS.md. If they also need a farming route or plan, create ACTION_PLAN.md. Do not create RESOURCES.md, ROUTINE.md, or other files the user did not mention or need.
+- For quick lookups, lore questions, or generic mechanics questions, do not create any files.
+
+### Projects Mode and Chat-State Mode
+
+- Ask before creating artifacts or state blocks unless the user explicitly requested tracking, saving, updating, or planning.
+- In Chat-State Mode, remind the user that data does not survive past the conversation.
+
+### All Modes
+
 - Preserve uncertain extracted values as `needs confirmation` instead of treating them as facts.
 - Include `Last updated` and, when relevant, source date or patch/update context.
-- In Chat-State Mode, say that the state was updated in the current chat, not saved to a workspace.
 
 ## references/query-scope.md
 
