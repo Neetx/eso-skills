@@ -59,6 +59,7 @@
 - Do not force player-state intake for simple knowledge questions, lore questions, mechanic explanations, or quick lookups unless current/live verification is needed.
 
 ## Skill Architecture
+- `eso-session-router` - orchestrate skill selection for any ESO request; classify the request, determine which skills to load and in what order, apply gate checks (player-intake, live-context, source-triage), chain downstream skills, and resolve circular references. Always load first when handling ESO content.
 - `eso-source-triage` - choose sources, confidence levels, and source labels: official fact, live data, PTS, community consensus, meta interpretation, outdated info, or player preference.
 - `eso-player-intake` - gather only the needed player context: platform, server, level/CP, DLC access, playtime, goals, skill level, accessibility constraints, and casual/meta preference.
 - `eso-advisory-style` - answer the requested question first, ask before expanding into unsolicited advice, challenge bad assumptions, and explain tradeoffs clearly.
@@ -84,6 +85,77 @@
 - `eso-addon-platform-support` - support PC addons, Minion, ESOUI, addon API, controller setup, console limitations, UI, accessibility, performance, and keybinds.
 - `eso-collection-and-completionist` - plan achievements, titles, collectibles, mounts, pets, costumes, dyes, mythics, furnishings, zone completion, lorebooks, and skyshards.
 - `eso-lore-quest-guide` - guide lore, quests, story order, recurring NPCs, factions, Daedric Princes, roleplay hooks, and spoiler-aware explanations.
+
+## Skill Chaining Map
+
+The canonical chaining map lives in `skills/eso-session-router/references/skill-chaining-map.md`. This section provides the condensed routing table for developers and coding agents.
+
+### Gate Order
+
+Gates run before the primary skill. Skip when data is already known.
+
+1. `eso-player-intake` — personal advice needs platform, CP, DLC
+2. `eso-live-context` — answer depends on current patch, event, vendor, campaign, or meta
+3. `eso-source-triage` — external builds, patch-sensitive claims, prices, conflicting info
+
+### Routing Table
+
+| Request Category | Primary Skill | Key Supporting Skills | Gates | Persistence |
+|---|---|---|---|---|
+| Quick lookup | `eso-quick-lookup` | source-triage, farming-router | — | — |
+| Build | `eso-build-theorycrafting` | combat-mechanics, resource-mgr, farming-router, action-plan | intake, live, source | BUILDS.md, CHARACTER.md |
+| Character | `eso-character-manager` | build-theory, action-plan | intake | CHARACTER.md |
+| Team / Roster | `eso-team-manager` | character-mgr, resource-mgr, crafting-strategy | intake | TEAM.md |
+| Action plan | `eso-action-plan-manager` | character-mgr, build-theory, routine, resource-mgr, farming | intake, live | ACTION_PLAN.md |
+| Routine | `eso-routine-planner` | team-mgr, resource-mgr, farming, research-planner | intake, live | ROUTINE.md |
+| Farming | `eso-farming-router` | quick-lookup, resource-mgr, routine, pve-guides | intake, live | — |
+| Resources | `eso-resource-manager` | screenshot-intake, farming, economy | intake | RESOURCES.md |
+| PvP | `eso-pvp-war-room` | build-theory, combat-mechanics, resource-mgr | intake, live, source | BUILDS.md |
+| Group PvE | `eso-group-pve-guide` | build-theory, combat-mechanics, team-mgr | intake, live | — |
+| Solo PvE | `eso-solo-pve-guide` | build-theory, character-mgr, farming | intake, live | — |
+| Crafting | `eso-crafting-account-strategy` | research-planner, resource-mgr, routine, team-mgr | intake | RESEARCH.md |
+| Economy | `eso-economy-trading` | source-triage, resource-mgr, farming, guild-mgr | live, source | RESOURCES.md |
+| Collection | `eso-collection-and-completionist` | farming, quick-lookup, routine, solo-pve | live | — |
+| Lore / Quest | `eso-lore-quest-guide` | solo-pve, collection | — | — |
+| Guild | `eso-guild-social-manager` | player-intake, economy, group-pve | intake | GUILD.md |
+| Creator | `eso-content-creator-social-manager` | source-triage, build-theory, guild-mgr | source | CREATORS.md |
+| Addon / Platform | `eso-addon-platform-support` | screenshot-intake, source-triage, economy | — | — |
+| Screenshot | `eso-screenshot-intake` | routed by content (see router) | — | varies |
+
+### Proactive Chaining Triggers
+
+| Condition | Chain to |
+|---|---|
+| Build delivered, player lacks gear | farming-router + action-plan-manager |
+| Character created/setup requested | build-theorycrafting + action-plan-manager |
+| Crafting mentioned as goal | crafting-account-strategy + crafting-research-planner |
+| Routine/plan depends on resources | resource-manager |
+| Farming route identified | routine-planner (offer) |
+| Resource shortage found | farming-router (offer) |
+
+### Circular Reference Resolution
+
+The skill matching the user's primary intent drives. The called skill provides data only and does not chain back.
+
+| Pair | User asks about... | Driver |
+|---|---|---|
+| PvP ↔ Build | PvP strategy → pvp-war-room drives | Build for PvP → build-theory drives |
+| Group PvE ↔ Build | Dungeon/trial → group-pve drives | Build for group → build-theory drives |
+| Action Plan ↔ Routine | Roadmap → action-plan drives | "What today" → routine drives |
+| Crafting Strategy ↔ Research | Account plan → crafting-strategy drives | Trait queue → research-planner drives |
+
+### Skill Tiers
+
+| Tier | Role | Skills |
+|---|---|---|
+| 0 | Router | session-router |
+| 1 | Foundation | advisory-style |
+| 2 | Gatekeepers | player-intake, source-triage, live-context, screenshot-intake |
+| 3 | Orchestrators | build-theorycrafting, action-plan-manager, routine-planner, character-manager, team-manager |
+| 4 | Account hubs | resource-manager, crafting-account-strategy |
+| 5 | Tactical | farming-router, group-pve-guide, solo-pve-guide, pvp-war-room, economy-trading |
+| 6 | Specialists | combat-mechanics, crafting-research-planner, guild-social-manager, content-creator-social-manager, addon-platform-support, collection-and-completionist, lore-quest-guide |
+| 7 | Leaf | quick-lookup |
 
 ## Adding A New Skill
 1. Use the `skill-creator` skill for scaffolding (`init_skill.py`), validation (`quick_validate.py`), and packaging (`package_skill.py`). Follow the AgentSkills specification.
