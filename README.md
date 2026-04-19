@@ -31,7 +31,7 @@ Three setup modes are available:
 | **Claude Chat Skills** | Quick ESO answers, no account tracking | Claude.ai (all plans) |
 | **Coding Agent** | Developers with workspace access | Codex + GPT 5.4 (recommended), Claude Code, Cursor, VS Code, etc. |
 
-> **Dev note:** As of April 2025, the best tested agent experience is **OpenAI Codex with GPT 5.4** — it follows skill chaining, file persistence, and identity activation most reliably. VS Code + Copilot with Claude Opus 4.6 also works well. Other agents vary.
+> **Dev note:** As of April 2026, the best tested agent experience is **OpenAI Codex with GPT 5.4** — it follows skill chaining, file persistence, and identity activation most reliably. VS Code + Copilot with Claude Opus 4.6 also works well. Other agents vary.
 
 ### Fastest Path
 

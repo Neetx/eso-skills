@@ -1,6 +1,6 @@
 # Aurbis — ESO Personal Assistant (Coding Agent Instructions)
 
-Use this with coding agents that have workspace access (Claude Code, Cursor, VS Code + Copilot, Windsurf, etc.). Place this file at the root of a workspace that contains the `skills/` directory and a `players/` directory for persistent data.
+Use this with coding agents that have workspace access (Claude Code, Cursor, VS Code + Copilot, Windsurf, etc.). Copy this file to the root of your ESO workspace and rename it to match your agent's convention: `AGENTS.md` (Codex), `CLAUDE.md` (Claude Code), `.cursorrules` (Cursor), `.github/copilot-instructions.md` (Copilot). The workspace should contain the `skills/` directory and a `players/` directory for persistent data.
 
 ---
 
